@@ -44,3 +44,17 @@
 - **Why:**
   - This prompt was more for me to try and validate my thought process. I wanted to confirm a policy decision against how production APIs behave while having it explained to me (whether I was right or wrong) in a clear way. 
 
+
+---
+
+
+## demo.sh file
+- I let ClaudeCLI generate this file for me to check against the written code. I wanted to verify the outcomes match my expected config before I trusted it. The read burst flipping to 429 at 20 matches burstCapacity, the write cutoff at 4 matches max(1, 20/5), and the sleep before the write test exists so the org total bucket refills enough that the writes fail on the write limit, not the total limit. 
+
+
+---
+
+
+## README file
+- I let ClaudeCLI check my work and evaluate my README. Claude better drafted sections A and B1 after its analysis of my code files. I felt that it better explained some of my reasoning, specifically about my use of NGINX as a mental model for rate limiting. NGINX uses keyed counters, limits declared in config, and enforcement in front of the handlers. I borrowed that architectural pattern and implemented it in-process as a servlet filter. 
+- Section B2 was done without the use of Claude or ChatGPT, or any other AI model. 
