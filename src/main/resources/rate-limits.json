@@ -1,0 +1,19 @@
+{
+  "defaultTier": "standard",
+  "tiers": {
+    "standard": {
+      "requestsPerMinute": 100,
+      "writeRequestsPerMinute": 20,
+      "burstCapacity": 20
+    },
+    "premium": {
+      "requestsPerMinute": 500,
+      "writeRequestsPerMinute": 100,
+      "burstCapacity": 100
+    }
+  },
+  "clients": {
+    "key-acme": {"org": "acme", "tier": "standard"},
+    "key-globex": {"org": "globex", "tier": "premium"}
+  }
+}
