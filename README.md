@@ -49,7 +49,9 @@ of the state is per-process, which is covered in B1.
 With more time I would: move the config file path out of the jar and support hot
 reload, add an atomic multi-bucket acquire, return standard X-RateLimit-* headers,
 support per-route rules beyond read/write, add a separate penalty bucket for abuse
-tracking, and evict idle buckets with a TTL.
+tracking, evict idle buckets with a TTL, and add health checks: an endpoint
+exposing limiter state (bucket count, rejection rate) and an exemption so
+infrastructure health probes never consume quota or get rate-limited.
 
 ---
 
